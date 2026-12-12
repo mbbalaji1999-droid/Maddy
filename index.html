@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Madona</title>
+<meta name="claude:search" content="A playful jungle-themed surprise page with a monkey riddle that pops up first. Tapping reveals a cheeky little confession, then a personal video plays. Like an interactive greeting card or a surprise message.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f6b3a,#0f3a1f);--leaf:light-dark(#2f8a4c,#174f2b);--card:#fff8e6;--ink:#3a2412;--accent:#ff4f8b;--banana:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 20% 10%,var(--leaf),transparent 55%),radial-gradient(circle at 90% 90%,var(--leaf),transparent 50%),var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.vines{position:fixed;inset:0;pointer-events:none;font-size:42px;opacity:.35}
+.vines span{position:absolute;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateY(12px) rotate(8deg)}}
+.pop{position:relative;width:min(92vw,440px);background:var(--card);border-radius:28px;padding:30px 26px 26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 6px var(--banana);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.monkey{font-size:84px;line-height:1;margin-top:-78px;display:inline-block;animation:swing 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+h1{font-size:34px;line-height:1.05;margin:10px 0 12px;font-weight:800}
+p{margin:0 0 10px}
+.riddle{font-size:19px;font-weight:500}
+.big{font-size:30px;font-weight:800;line-height:1.15;color:var(--accent);margin:6px 0 14px;word-break:break-word}
+.emo{font-size:46px;letter-spacing:6px;margin-bottom:10px}
+button{font:inherit;font-weight:700;font-size:19px;border:0;border-radius:999px;padding:12px 26px;min-height:48px;margin-top:10px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 5px 0 #c22d62}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c22d62}
+button:focus-visible{outline:3px solid var(--banana);outline-offset:3px}
+.hide{display:none!important}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;font-style:normal;font-size:28px;animation:up 3s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.player{position:fixed;inset:0;background:#000;display:grid;place-items:center}
+.player video{width:100%;height:100%;object-fit:contain}
+.after{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:92vw}
+</style>
+<div class="vines" aria-hidden="true"><span style="left:4%;top:6%">🌿</span><span style="right:6%;top:12%;animation-delay:1s">🍃</span><span style="left:10%;bottom:10%;animation-delay:.5s">🍌</span><span style="right:8%;bottom:14%;animation-delay:1.5s">🌴</span></div>
+
+<section class="pop" id="s1">
+  <div class="monkey">🐒</div>
+  <h1>Hey Madona!</h1>
+  <p class="riddle">A little riddle for you…</p>
+  <p class="riddle">I swing around like a monkey 🐒,<br>I'm stubborn like a buffalo 🐃,<br>and I only go bananas 🍌 for one girl.</p>
+  <p class="riddle"><b>Who am I?</b> 🤔</p>
+  <button id="b1">Tell me! 🍌</button>
+</section>
+
+<section class="pop hide" id="s2">
+  <div class="monkey">🙈</div>
+  <p class="riddle">Okay okay… a little confession:</p>
+  <p class="big">Hey this is ur buffalo nd monkey darlinggggg</p>
+  <div class="emo">🐃🐒❤️</div>
+  <button id="b2">▶ Play my video</button>
+</section>
+
+<div class="player hide" id="pl">
+  <video id="v" src="video.mp4" playsinline controls preload="auto"></video>
+  <button class="after hide" id="b3">🐒 Watch again ❤️</button>
+</div>
+<div class="hearts" id="h" aria-hidden="true"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const burst = (n) => {
+    const set = ['❤️','🐒','🍌','🐃','💕'];
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('i');
+      e.textContent = set[i % set.length];
+      e.style.left = Math.random() * 100 + 'vw';
+      e.style.animationDelay = Math.random() * 1.2 + 's';
+      $('h').appendChild(e);
+      setTimeout(() => e.remove(), 4500);
+    }
+  };
+  $('b1').addEventListener('click', () => {
+    $('s1').classList.add('hide');
+    $('s2').classList.remove('hide');
+    burst(24);
+  });
+  $('b2').addEventListener('click', () => {
+    $('pl').classList.remove('hide');
+    const p = $('v').play();
+    if (p) p.catch(() => {});
+  });
+  $('v').addEventListener('ended', () => { $('b3').classList.remove('hide'); burst(30); });
+  $('b3').addEventListener('click', () => {
+    $('b3').classList.add('hide');
+    $('v').currentTime = 0;
+    $('v').play().catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
